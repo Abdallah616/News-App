@@ -184,7 +184,7 @@ abstract class AppThemeManager {
       surfaceTintColor: AppColors.transparent,
       shape: RoundedRectangleBorder(borderRadius: _radius16),
     ),
-    dividerTheme: const DividerThemeData(color: AppColors.white, thickness: 1),
+    dividerTheme: const DividerThemeData(color: AppColors.white, thickness: 2),
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
       fillColor: AppColors.transparent,

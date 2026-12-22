@@ -7,8 +7,9 @@ class LayoutView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return Scaffold(
-      appBar: AppBar(),
+      appBar: AppBar(title: Text('Home', style: theme.textTheme.titleLarge)),
       drawer: Drawer(backgroundColor: AppColors.black, child: AppDrawer()),
     );
   }
