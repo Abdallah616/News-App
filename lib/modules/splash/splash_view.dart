@@ -3,6 +3,8 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:news_app/core/config/constants/app_assets.dart';
 import 'package:news_app/core/config/routing/app_routing_name.dart';
+import 'package:news_app/core/providers/settings_provider.dart';
+import 'package:provider/provider.dart';
 
 class SplashView extends StatefulWidget {
   const SplashView({super.key});
@@ -25,6 +27,7 @@ class _SplashViewState extends State<SplashView> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(body: Center(child: Image.asset(AppAssets.logo(false))));
+    final isDark = context.watch<SettingsProvider>().isDark;
+    return Scaffold(body: Center(child: Image.asset(AppAssets.logo(isDark))));
   }
 }

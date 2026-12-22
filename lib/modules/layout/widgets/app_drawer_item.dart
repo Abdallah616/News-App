@@ -5,7 +5,9 @@ import 'package:news_app/core/config/theme/app_colors.dart';
 import 'package:news_app/core/extensions/padding_ext.dart';
 
 class AppDrawerItem extends StatelessWidget {
-  const AppDrawerItem({super.key});
+  final String icon;
+  final String title;
+  const AppDrawerItem({super.key, required this.icon, required this.title});
 
   @override
   Widget build(BuildContext context) {
@@ -13,9 +15,9 @@ class AppDrawerItem extends StatelessWidget {
     return Row(
       spacing: 8,
       children: [
-        SvgPicture.asset(AppAssets.homeIcon, width: 24, height: 24),
+        SvgPicture.asset(icon, width: 24, height: 24),
         Text(
-          'Go To Home',
+          title,
           style: theme.textTheme.titleLarge?.copyWith(color: AppColors.white),
         ),
       ],
