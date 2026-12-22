@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:news_app/core/config/theme/app_colors.dart';
+import 'package:news_app/core/extensions/padding_ext.dart';
 import 'package:news_app/modules/layout/widgets/app_drawer_item.dart';
 
 class AppDrawer extends StatelessWidget {
@@ -9,7 +10,7 @@ class AppDrawer extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return Column(
-      spacing: 10,
+      spacing: 16,
       children: [
         Container(
           color: AppColors.white,
@@ -25,7 +26,10 @@ class AppDrawer extends StatelessWidget {
             ),
           ),
         ),
-        AppDrawerItem(),
+        Column(
+          spacing: 20,
+          children: [AppDrawerItem(), Divider()],
+        ).setHorizontalPadding(16),
       ],
     );
   }

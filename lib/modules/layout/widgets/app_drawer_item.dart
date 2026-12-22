@@ -10,6 +10,15 @@ class AppDrawerItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return Text('data', style: theme.textTheme.titleLarge);
+    return Row(
+      spacing: 8,
+      children: [
+        SvgPicture.asset(AppAssets.homeIcon, width: 24, height: 24),
+        Text(
+          'Go To Home',
+          style: theme.textTheme.titleLarge?.copyWith(color: AppColors.white),
+        ),
+      ],
+    ).setHorizontalPadding(16);
   }
 }
