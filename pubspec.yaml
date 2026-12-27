@@ -12,6 +12,11 @@ dependencies:
     sdk: flutter
   cupertino_icons: ^1.0.8
   flutter_svg: ^2.6.0
+  shared_preferences: ^2.5.6
+  provider: ^6.1.6
+  flutter_bounceable: ^1.2.0
+  dio: ^5.11.1
+  url_launcher: ^6.3.3
 
 dev_dependencies:
   flutter_test:
@@ -26,3 +31,5 @@ flutter:
    - assets/images/light/
    - assets/images/dark/
    - assets/icons/
+   - assets/icons/light/
+   - assets/icons/dark/

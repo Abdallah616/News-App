@@ -1,7 +1,7 @@
+import 'package:news_app/core/services/shared_preferences_service.dart';
+
 abstract class AppServices {
-  /// Call `await AppServices.init();` in `main()` after
-  /// `WidgetsFlutterBinding.ensureInitialized();`.
   static Future<void> init() async {
-    // Register app-wide services here (e.g., SharedPreferences, Firebase, etc.).
+    await SharedPreferencesService.init();
   }
 }
