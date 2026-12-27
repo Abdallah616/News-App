@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bounceable/flutter_bounceable.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:news_app/core/config/constants/app_assets.dart';
+import 'package:news_app/core/config/constants/app_strings.dart';
 import 'package:news_app/core/config/theme/app_colors.dart';
 import 'package:news_app/core/models/category_model.dart';
 
@@ -29,7 +30,7 @@ class CategoryCardItem extends StatelessWidget {
     final labelText = Padding(
       padding: .only(left: isImageLeft ? 16 : 10, right: isImageLeft ? 10 : 16),
       child: Text(
-        'View All',
+        AppStrings.viewAll,
         style: theme.textTheme.headlineSmall?.copyWith(color: cardFg),
       ),
     );

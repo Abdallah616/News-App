@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:news_app/core/config/constants/app_assets.dart';
+import 'package:news_app/core/config/constants/app_strings.dart';
 import 'package:news_app/core/config/theme/app_colors.dart';
 import 'package:news_app/core/extensions/padding_ext.dart';
 import 'package:news_app/core/providers/settings_provider.dart';
-import 'package:news_app/core/services/shared_preferences_service.dart';
 import 'package:news_app/modules/layout/widgets/app_drawer_dropdown.dart';
 import 'package:news_app/modules/layout/widgets/app_drawer_item.dart';
 import 'package:provider/provider.dart';
 
 class AppDrawer extends StatelessWidget {
-  const AppDrawer({super.key});
+  final VoidCallback? onHomeTap;
+  const AppDrawer({super.key, this.onHomeTap});
 
   @override
   Widget build(BuildContext context) {
@@ -25,7 +25,7 @@ class AppDrawer extends StatelessWidget {
           height: 200,
           child: Center(
             child: Text(
-              'News App',
+              AppStrings.appTitle,
               style: theme.textTheme.headlineSmall?.copyWith(
                 fontWeight: .w700,
                 color: AppColors.black,
@@ -39,23 +39,36 @@ class AppDrawer extends StatelessWidget {
               crossAxisAlignment: .stretch,
               spacing: 20,
               children: [
-                AppDrawerItem(icon: AppAssets.homeIcon, title: 'Go To Home'),
+                AppDrawerItem(
+                  icon: AppAssets.homeIcon,
+                  title: AppStrings.goToHome,
+                  onTap: onHomeTap,
+                ),
                 Divider(),
-                AppDrawerItem(icon: AppAssets.themeIcon, title: 'Theme'),
+                AppDrawerItem(
+                  icon: AppAssets.themeIcon,
+                  title: AppStrings.theme,
+                ),
                 AppDrawerDropdown<ThemeMode>(
                   value: settingsProvider.currentTheme,
                   onChanged: settingsProvider.setCurrentTheme,
                   items: const {
-                    ThemeMode.dark: 'Dark',
-                    ThemeMode.light: 'Light',
+                    ThemeMode.dark: AppStrings.themeDark,
+                    ThemeMode.light: AppStrings.themeLight,
                   },
                 ),
                 Divider(),
-                AppDrawerItem(icon: AppAssets.languageIcon, title: 'Language'),
+                AppDrawerItem(
+                  icon: AppAssets.languageIcon,
+                  title: AppStrings.language,
+                ),
                 AppDrawerDropdown<String>(
                   value: settingsProvider.currentLanguage,
                   onChanged: settingsProvider.setCurrentLanguage,
-                  items: const {'en': 'English', 'ar': 'العربية'},
+                  items: const {
+                    'en': AppStrings.languageEnglish,
+                    'ar': AppStrings.languageArabic,
+                  },
                 ),
               ],
             ).setHorizontalPadding(16),

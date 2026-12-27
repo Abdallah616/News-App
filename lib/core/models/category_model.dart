@@ -1,4 +1,5 @@
 import 'package:news_app/core/config/constants/app_assets.dart';
+import 'package:news_app/core/config/constants/app_strings.dart';
 
 class CategoryModel {
   final String id;
@@ -12,19 +13,39 @@ class CategoryModel {
   });
 
   static final List<CategoryModel> categories = [
-    CategoryModel(id: 'general', title: 'General', image: AppAssets.general),
-    CategoryModel(id: 'business', title: 'Business', image: AppAssets.business),
-    CategoryModel(id: 'sports', title: 'Sports', image: AppAssets.sport),
+    CategoryModel(
+      id: 'general',
+      title: AppStrings.categoryGeneral,
+      image: AppAssets.general,
+    ),
+    CategoryModel(
+      id: 'business',
+      title: AppStrings.categoryBusiness,
+      image: AppAssets.business,
+    ),
+    CategoryModel(
+      id: 'sports',
+      title: AppStrings.categorySports,
+      image: AppAssets.sport,
+    ),
     CategoryModel(
       id: 'technology',
-      title: 'Technology',
+      title: AppStrings.categoryTechnology,
       image: AppAssets.technology,
     ),
-    CategoryModel(id: 'science', title: 'Science', image: AppAssets.science),
-    CategoryModel(id: 'health', title: 'Health', image: AppAssets.health),
+    CategoryModel(
+      id: 'science',
+      title: AppStrings.categoryScience,
+      image: AppAssets.science,
+    ),
+    CategoryModel(
+      id: 'health',
+      title: AppStrings.categoryHealth,
+      image: AppAssets.health,
+    ),
     CategoryModel(
       id: 'entertainment',
-      title: 'Entertainment',
+      title: AppStrings.categoryEntertainment,
       image: AppAssets.entertainment,
     ),
   ];
